@@ -82,8 +82,8 @@ const SITE = {
       title: [t("Hardware Developer", "توسعه‌دهنده سخت‌افزار"), t("Embedded System Design", "طراحی سیستم‌های نهفته")],
       photo: "assets/img/sina.webp",
       website: "https://sina-yeganeh.github.io/",
-      bio: t("Electrical engineering student at Isfahan University of Technology. Designs PCBs and embedded systems, and keeps learning cybersecurity.", "دانشجوی مهندسی برق دانشگاه صنعتی اصفهان. طراحی PCB و سیستم‌های نهفته و یادگیری مداوم امنیت سایبری."),
-      core: ["PCB Design", "Altium Designer", "KiCad", "C / C++", "Python"],
+      bio: t("Electrical engineering student at Isfahan University of Technology. Designs PCBs and embedded systems, currently a Vibe Coder and Tech Support at Arasta, and keeps learning cybersecurity.", "دانشجوی مهندسی برق دانشگاه صنعتی اصفهان. طراحی PCB و سیستم‌های نهفته؛ اکنون وایب کدر و پشتیبانی فنی در آراسته؛ و یادگیری مداوم امنیت سایبری."),
+      core: ["PCB Design", "Altium Designer", "KiCad", "C / C++", "Python", "AI Coding Agents"],
       github: "sina-yeganeh",
       email: "sinayeganeh.dev@gmail.com",
       resume: {
@@ -93,8 +93,12 @@ const SITE = {
           period: t("Since 2024", "از تیر ۱۴۰۳"),
           points: [t("GPA 17.58 / 20", "معدل ۱۷٫۵۸ از ۲۰")]
         }],
-        experience: [{
-          role: t("Network Security Intern", "کارآموز امنیت شبکه"),
+        experience: [
+          { role: t("Vibe Coder & Technical Support", "وایب کدر و پشتیبانی فنی"), org: t("Arasta (arasta.ir)", "آراسته (arasta.ir)"), period: t("Nov 2026 to present (6-month contract)", "از آبان ۱۴۰۵ تا اکنون (قرارداد ۶ ماهه)"), points: [
+            t("Shipping product features with AI coding agents and agentic workflows across multiple agent managers and LLM models.", "توسعه قابلیت‌های محصول با ایجنت‌های کدنویسی هوش مصنوعی و گردش‌کارهای agentic روی انواع agent managerها و مدل‌های LLM."),
+            t("Handling deployment, CI/CD and production troubleshooting for live customer-facing services.", "مدیریت دیپلوی، CI/CD و رفع مشکلات محیط تولید برای سرویس‌های در دسترس مشتری."),
+            t("Team collaboration on GitHub: pull-request review, branching strategy and release coordination.", "همکاری تیمی روی GitHub: بازبینی pull-request، استراتژی برنچینگ و هماهنگی ریلیز.")] },
+          { role: t("Network Security Intern", "کارآموز امنیت شبکه"),
           org: t("APA, Industrial IT Center, Isfahan University of Technology", "شرکت آپا، مرکز فناوری اطلاعات صنعتی اصفهان"),
           period: null, points: []
         }],
@@ -107,7 +111,8 @@ const SITE = {
         ],
         skills: [
           { label: t("Programming", "برنامه‌نویسی"), items: ["Python", "C", "C++", "MicroPython", "MATLAB"] },
-          { label: t("Web and security", "وب و امنیت"), items: ["JavaScript", "React", "Flask", "Node.js", "MySQL", "Kali Linux", "TryHackMe"] },
+          { label: t("Web and security", "وب و امنیت"), items: ["JavaScript", "React", "Flask", "Node.js", "MySQL", "Kali Linux", "TryHackMe", "Docker", "CI/CD"] },
+          { label: t("AI coding tools", "ابزارهای کدنویسی هوش مصنوعی"), items: ["Zcode", "Cursor", "Claude Code"] },
           { label: t("Engineering tools", "ابزارهای مهندسی"), items: ["Altium Designer", "KiCad", "Proteus", "STM32CubeIDE"] },
           { label: t("Other", "سایر"), items: ["Linux", "Git", "VS Code", t("Soldering", "لحیم‌کاری")] }
         ],
@@ -176,8 +181,8 @@ const SITE = {
       name: t("Behrad Kabiri Samani", "بهراد کبیری سامانی"),
       title: [t("Blockchain Developer", "توسعه‌دهنده بلاکچین"), t("Embedded Systems", "سیستم‌های نهفته")],
       photo: "assets/img/behrad.webp",
-      bio: t("Electrical engineering student building embedded firmware, PCB hardware and LoRa networks, plus Ethereum smart contracts in Solidity. Currently a Vibe Coder and Tech Support at Arasta, shipping features with AI coding agents.", "دانشجوی مهندسی برق؛ فعال در فریمور نهفته، سخت‌افزار PCB و شبکه‌های LoRa و همچنین قراردادهای هوشمند اتریوم با Solidity. اکنون به‌عنوان Vibe Coder و پشتیبانی فنی در آراسته فعالیت می‌کند و قابلیت‌ها را با ایجنت‌های کدنویسی هوش مصنوعی توسعه می‌دهد."),
-      core: ["Solidity", "Altium Designer", "ARM Cortex-M / ESP32", "FreeRTOS", "LoRa / LoRaWAN", "AI Coding Agents"],
+      bio: t("Electrical engineering student building embedded firmware, PCB hardware and LoRa networks, plus Ethereum smart contracts in Solidity.", "دانشجوی مهندسی برق؛ فعال در فریمور نهفته، سخت‌افزار PCB و شبکه‌های LoRa و همچنین قراردادهای هوشمند اتریوم با Solidity."),
+      core: ["Solidity", "Altium Designer", "ARM Cortex-M / ESP32", "FreeRTOS", "LoRa / LoRaWAN"],
       github: "Behrad-bs",
       linkedin: "behrad-kabiri-777138361",
       email: "behradkabiri13841384@gmail.com",
@@ -189,10 +194,6 @@ const SITE = {
           points: [t("GPA 18.5 / 20", "معدل ۱۸٫۵ از ۲۰"), t("Focus: digital electronics, logic circuits, microprocessor systems, PCB design and circuit simulation", "تمرکز: الکترونیک دیجیتال، مدارهای منطقی، سیستم‌های ریزپردازنده‌ای، طراحی PCB و شبیه‌سازی مدار")]
         }],
         experience: [
-          { role: t("Vibe Coder & Technical Support", "وایب کدر و پشتیبانی فنی"), org: t("Arasta (arasta.ir)", "آراسته (arasta.ir)"), period: t("Nov 2026 to present (6-month contract)", "از آبان ۱۴۰۵ تا اکنون (قرارداد ۶ ماهه)"), points: [
-            t("Shipping product features with AI coding agents and agentic workflows across multiple agent managers and LLM models.", "توسعه قابلیت‌های محصول با ایجنت‌های کدنویسی هوش مصنوعی و گردش‌کارهای agentic روی انواع agent managerها و مدل‌های LLM."),
-            t("Handling deployment, CI/CD and production troubleshooting for live customer-facing services.", "مدیریت دیپلوی، CI/CD و رفع مشکلات محیط تولید برای سرویس‌های در دسترس مشتری."),
-            t("Team collaboration on GitHub: pull-request review, branching strategy and release coordination.", "همکاری تیمی روی GitHub: بازبینی pull-request، استراتژی برنچینگ و هماهنگی ریلیز.")] },
           { role: t("Hardware Design Engineer", "مهندس طراحی سخت‌افزار"), org: both("Viyan R&D"), period: t("Jul 2026 to present", "از تیر ۱۴۰۵ تا اکنون"), points: [
             t("Designed a wearable vital-signs gadget end to end, from component selection to PCB layout in Altium Designer.", "طراحی کامل یک گجت پوشیدنی علائم حیاتی، از انتخاب قطعات تا چیدمان PCB در Altium Designer."),
             t("Optimized the PCB layout for EMI/EMC to reduce noise in a circuit sensitive to biosignals.", "بهینه‌سازی چیدمان PCB از نظر EMI/EMC برای کاهش نویز در مداری حساس به سیگنال‌های زیستی."),
@@ -229,7 +230,6 @@ const SITE = {
           { label: t("Embedded", "نهفته"), items: ["ARM Cortex-M", "AVR", "ESP32", "FreeRTOS", "Meshtastic"] },
           { label: t("Hardware and EDA", "سخت‌افزار و EDA"), items: ["Altium Designer", "Cadence OrCAD PSpice", "EMI/EMC", "SI/PI"] },
           { label: t("Communication", "ارتباطات"), items: ["LoRa", "LoRaWAN", "MQTT", "RS-485", "Modbus", "Bluetooth LE"] },
-          { label: t("AI coding tools", "ابزارهای کدنویسی هوش مصنوعی"), items: ["Zcode", "Cursor", "Claude Code"] },
           { label: t("Tools", "ابزارها"), items: ["Zephyr RTOS", "PlatformIO", "Hardhat", "OpenZeppelin", "IPFS", "Docker", "Wireshark", "CMake", "Git / GitHub"] }
         ],
         extras: [
