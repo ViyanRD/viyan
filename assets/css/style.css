@@ -42,7 +42,12 @@ ul { padding: 0; list-style: none; }
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: var(--s3); min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: .01em; }
-.brand img { border-radius: 6px; background: #fff; padding: 2px; }
+.brand-mark { display: inline-flex; line-height: 0; border-radius: 8px; padding: 2px; background: #fff; border: 1px solid var(--line); }
+:root[data-theme="dark"] .brand-mark { background: var(--surface2); }
+.logo-img { display: block; border-radius: 6px; }
+.logo-img--dark { display: none; }
+:root[data-theme="dark"] .logo-img--light { display: none; }
+:root[data-theme="dark"] .logo-img--dark { display: block; }
 #nav { display: flex; gap: var(--s3); margin-inline-start: auto; }
 #nav a { text-decoration: none; color: var(--muted); font-weight: 500; padding: 6px 2px; transition: color var(--t); }
 #nav a:hover { color: var(--text); }
@@ -67,8 +72,9 @@ h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; font-weight: 700;
 .t2 { opacity: .4; animation-delay: .5s; } .t3 { opacity: .4; animation-delay: .8s; }
 .node { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-.logo-tile { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); background: #F3F7F9; border-radius: 20px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-.logo-tile img { display: block; border-radius: 8px; }
+.logo-tile { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); background: #F3F7F9; border-radius: 20px; padding: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.25); border: 1px solid var(--line); }
+:root[data-theme="dark"] .logo-tile { background: var(--surface2); box-shadow: 0 10px 48px rgba(0,0,0,.55); }
+.logo-tile .logo-img { border-radius: 8px; }
 
 /* Sections */
 main > section { padding-block: var(--s5); }
