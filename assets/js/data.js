@@ -103,11 +103,9 @@ const SITE = {
           period: null, points: []
         }],
         projects: [
-          { name: both("sina-yeganeh.github.io"), desc: t("Personal portfolio website (HTML).", "وب‌سایت شخصی (HTML).") },
-          { name: both("btc-terminal-tracker"), desc: t("Bitcoin price tracker for the terminal, built with Node.js.", "ردیاب قیمت بیت‌کوین در ترمینال با Node.js.") },
-          { name: both("no-boycott"), desc: t("Python terminal tool for connecting to Iranian DNS servers to get around boycott-related access blocks.", "ابزار ترمینالی (Python) برای اتصال به DNSهای ایرانی جهت دور زدن محدودیت‌های دسترسی ناشی از تحریم.") },
-          { name: both("nodejs-hackernews-clone"), desc: t("Hacker News clone: Node.js and TypeScript back end, EJS front end.", "کلون Hacker News با Node.js و TypeScript در بک‌اند و EJS در فرانت‌اند.") },
-          { name: both("ACM-roadmap"), desc: t("ACM learning path and resources for teammates.", "مسیر یادگیری و منابع ACM برای هم‌تیمی‌ها.") }
+          { name: both("pcb-design-masterclass"), desc: t("Ten practical KiCad boards from a USB-C power bank through flight controller, 4-in-1 ESC, USB scope and industrial HMI to an STM32MP135 Linux SBC with DDR3L. Each includes schematic, PCB, Gerbers/JLCPCB outputs, bilingual design notes and bring-up plans.", "ده برد کاربردی و صنعتی با KiCad؛ از پاوربانک USB-C تا کنترلر پرواز، ESC چهارموتوره، اسیلوسکوپ USB، HMI صنعتی و SBC لینوکس با DDR3L. هر پروژه شماتیک، PCB، خروجی ساخت (Gerber/JLCPCB)، مستندات دوزبانه طراحی و برنامه راه‌اندازی دارد.") },
+          { name: both("sina-yeganeh.github.io"), desc: t("Personal portfolio and project showcase (static HTML/CSS/JS).", "نمونه‌کار شخصی و معرفی پروژه‌ها (HTML/CSS/JS استاتیک).") },
+          { name: both("cybersecurity-roadmap"), desc: t("Structured learning path toward web application penetration testing, with curated resources and milestones.", "مسیر یادگیری ساختاریافته برای تست نفوذ وب، همراه منابع و نقاط عطف.") }
         ],
         skills: [
           { label: t("Programming", "برنامه‌نویسی"), items: ["Python", "C", "C++", "MicroPython", "MATLAB"] },
