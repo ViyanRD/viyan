@@ -1,11 +1,11 @@
 # راهنمای استقرار روی GitHub Organization
 
-این پوشه شامل نسخهٔ آمادهٔ push از سایت Viyan R&D است. فایل‌ها در ریشهٔ مخزن قرار دارند (نه در زیرپوشه) تا GitHub Pages مستقیم روی آدرس_org.github.io/viyan/ یا آدرس_org.github.io/ کار کند.
+این پوشه شامل نسخهٔ آمادهٔ push از سایت ViyanTech است. فایل‌ها در ریشهٔ مخزن قرار دارند (نه در زیرپوشه) تا GitHub Pages مستقیم روی آدرس_org.github.io/viyan/ یا آدرس_org.github.io/ کار کند.
 
 ## ۱. ساخت مخزن در GitHub Organization
 
 وارد GitHub شو → روی organization مورد نظر → **New repository**:
-- **Owner**: organization مورد نظر (مثلاً `viyan-rd`)
+- **Owner**: سازمان فعلی (`ViyanRD`)
 - **Repository name**: `viyan` (یا `viyan.github.io` اگر می‌خواهی روی ریشهٔ دامنهOrg باشد)
 - **Visibility**: `Public` (GitHub Pages برای مخزنِ Private در plan رایگان فعال نیست)
 - **Initialize**: هیچ‌کدام را تیک نزن (README، .gitignore یا license نسازیم چون داریم)
@@ -22,7 +22,7 @@ cd viyan-site-deploy
 # اگر هنوز git init نکرده‌ای:
 git init -b main
 git add .
-git commit -m "Viyan R&D site — initial release (team site, resumes, electric theme)"
+git commit -m "ViyanTech site — initial release (team site, resumes, electric theme)"
 
 # اتصال به مخزن ریموت (آدرس را با اسم organization و repo خودت جایگزین کن)
 git remote add origin https://github.com/YOUR_ORG/viyan.git
@@ -67,7 +67,7 @@ GitHub Pages در ۱–۲ دقیقهٔ بعد آپدیت می‌شود.
 
 ## ۶. دامنهٔ اختصاصی (اختیاری)
 
-اگر بعداً خواستی روی `viyan.ir` یا `viyan-rd.com` برود:
+بعد از نهایی شدن ثبت دامنهٔ اختصاصی ویان‌تک:
 - در Settings → Pages → **Custom domain** دامنه را وارد کن
 - یک رکورد CNAME در DNS دامنه به `YOUR_ORG.github.io` اضافه کن
 - فایل `CNAME` (شامل نام دامنه) را در ریشهٔ repo اضافه کن

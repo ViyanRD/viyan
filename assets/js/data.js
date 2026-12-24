@@ -39,7 +39,7 @@ const SITE = {
     kalman: t("Kalman filter", "فیلتر کالمن"), firmware: t("Firmware", "فریمور"),
     theme: t("Toggle theme", "تغییر پوسته"), menu: t("Menu", "منو"),
     about_h: t("About the team", "درباره تیم"),
-    about_p: t("Viyan R&D brings together three electrical engineering students at Isfahan University of Technology. Our work covers firmware for microcontrollers, PCB design and simulation, long-range wireless networks, signal processing and blockchain development. The team also goes by Madarafzar Hooshmand Isfahan.", "ویان R&D سه دانشجوی مهندسی برق دانشگاه صنعتی اصفهان را کنار هم آورده است. کار ما شامل فریمور میکروکنترلر، طراحی و شبیه‌سازی PCB، شبکه‌های بی‌سیم برد بلند، پردازش سیگنال و توسعه بلاکچین است. نام دیگر تیم «مدارافزار هوشمند اصفهان» است."),
+    about_p: t("ViyanTech brings together three electrical engineering students at Isfahan University of Technology. Our work covers firmware for microcontrollers, PCB design and simulation, long-range wireless networks, signal processing and blockchain development. The team also goes by Madarafzar Hooshmand Isfahan.", "ویان‌تک سه دانشجوی مهندسی برق دانشگاه صنعتی اصفهان را کنار هم آورده است. کار ما شامل فریمور میکروکنترلر، طراحی و شبیه‌سازی PCB، شبکه‌های بی‌سیم برد بلند، پردازش سیگنال و توسعه بلاکچین است. نام دیگر تیم «مدارافزار هوشمند اصفهان» است."),
     focus_h: t("Focus areas", "حوزه‌های فعالیت"),
     projects_h: t("Team projects", "پروژه‌های تیم"),
     projects_p: t("What we have built, and the project we are working on now.", "آنچه ساخته‌ایم و پروژه‌ای که اکنون روی آن کار می‌کنیم."),
@@ -201,7 +201,7 @@ const SITE = {
           points: [t("GPA 18.5 / 20", "معدل ۱۸٫۵ از ۲۰"), t("Focus: digital electronics, logic circuits, microprocessor systems, PCB design and circuit simulation", "تمرکز: الکترونیک دیجیتال، مدارهای منطقی، سیستم‌های ریزپردازنده‌ای، طراحی PCB و شبیه‌سازی مدار")]
         }],
         experience: [
-          { role: t("Hardware Design Engineer", "مهندس طراحی سخت‌افزار"), org: both("Viyan R&D"), period: t("Jul 2026 to present", "از تیر ۱۴۰۵ تا اکنون"), points: [
+          { role: t("Hardware Design Engineer", "مهندس طراحی سخت‌افزار"), org: t("ViyanTech", "ویان‌تک"), period: t("Jul 2026 to present", "از تیر ۱۴۰۵ تا اکنون"), points: [
             t("Designed a wearable vital-signs gadget end to end, from component selection to PCB layout in Altium Designer.", "طراحی کامل یک گجت پوشیدنی علائم حیاتی، از انتخاب قطعات تا چیدمان PCB در Altium Designer."),
             t("Optimized the PCB layout for EMI/EMC to reduce noise in a circuit sensitive to biosignals.", "بهینه‌سازی چیدمان PCB از نظر EMI/EMC برای کاهش نویز در مداری حساس به سیگنال‌های زیستی."),
             t("Simulated power and signal integrity (PI/SI) before fabrication.", "شبیه‌سازی یکپارچگی توان و سیگنال (PI/SI) پیش از ساخت.")] },
