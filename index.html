@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Viyan R&amp;D">
 <meta name="twitter:description" content="Hardware, firmware and wireless systems, from idea to prototype.">
-<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#040b16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
   var d = document.documentElement;
   d.classList.add('js');
   try {
+    if (localStorage.getItem('motion') === 'off') d.classList.add('still');
     var t = localStorage.getItem('theme');
     if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
     if (localStorage.getItem('lang') === 'fa') { d.lang = 'fa'; d.dir = 'rtl'; }
@@ -35,11 +36,14 @@
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="Viyan R&amp;D">
-      <span class="brand-mark">
-        <img class="logo-img logo-img--light" src="assets/img/logo-mark.webp" width="40" height="33" alt="">
-        <img class="logo-img logo-img--dark" src="assets/img/logo-mark-dark.webp" width="40" height="33" alt="">
-      </span>
+    <a dir="ltr" class="brand" href="#home" aria-label="Viyan R&amp;D">
+      <svg class="brand-mark" width="43" height="36" viewBox="0 0 192 160" fill="none" stroke="currentColor" stroke-width="9" aria-hidden="true">
+        <path d="M64 61 51 42H18l61 102 43-75M94 119l15 25 61-102h-10"/>
+        <g stroke="var(--accent)">
+          <path d="m88 106-17-30 25-43 27 36m-27-36 53-13-19 33"/>
+          <g fill="var(--bg)"><circle cx="71" cy="76" r="9"/><circle cx="96" cy="33" r="9"/><circle cx="123" cy="69" r="9"/><circle cx="149" cy="20" r="9"/></g>
+        </g>
+      </svg>
       <span>Viyan R&amp;D</span>
     </a>
     <nav id="nav" aria-label="Main">
@@ -63,39 +67,99 @@
 
 <main id="main">
   <section id="home" class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Viyan R&amp;D</h1>
+        <p class="eyebrow"><svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 11H10L14 4L19 17L24 1L28 11H40"/></svg><span data-i18n="discipline">Electrical engineering team</span></p>
+        <h1 dir="ltr">Viyan <span>R&amp;D</span></h1>
         <p class="tagline" data-i18n="tagline">Hardware, firmware and wireless systems, from idea to prototype</p>
-        <p class="lead" data-i18n="lead">A team of three electrical engineering students at Isfahan University of Technology, working on embedded systems, PCB design, wireless networking and signal processing.</p>
+        <p class="lead" data-i18n="lead">A team of three electrical engineering students at Isfahan University of Technology.</p>
         <div class="cta">
-          <a class="btn primary" href="#about" data-i18n="cta_explore">Explore the team</a>
-          <a class="btn" href="#members" data-i18n="cta_members">View members</a>
+          <a class="btn primary" href="#projects"><span data-i18n="cta_projects">Our projects</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg></a>
+          <button class="btn play" type="button" data-play aria-haspopup="dialog"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 1v14L14 8z"/></svg><span data-i18n="play">Watch teaser</span><small dir="ltr">1:00</small></button>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 400 320" focusable="false">
-          <path class="trace" d="M0 270 H110 L160 220 H250 L300 150 H400"/>
-          <path class="trace t2" d="M0 60 H90 L140 110 H210 L250 70 H400"/>
-          <path class="trace t3" d="M60 320 V250 L110 200 V150"/>
-          <circle class="node" cx="110" cy="270" r="7"/><circle class="node" cx="250" cy="220" r="7"/>
-          <circle class="node" cx="300" cy="150" r="7"/><circle class="node" cx="90" cy="60" r="7"/>
-          <circle class="node" cx="250" cy="70" r="7"/><circle class="node" cx="110" cy="150" r="7"/>
-        </svg>
-        <div class="logo-tile">
-          <img class="logo-img logo-img--light" src="assets/img/logo.webp" width="189" height="170" alt="Viyan R&amp;D logo">
-          <img class="logo-img logo-img--dark" src="assets/img/logo-dark.webp" width="189" height="170" alt="">
+      <div class="showcase" role="group" aria-label="VitaBand">
+        <div class="stage" dir="ltr" aria-hidden="true">
+          <svg class="rings" viewBox="0 0 600 418" fill="none">
+            <g transform="translate(300 268) scale(1 .35)">
+              <circle r="285" stroke-dasharray="1 8"/>
+              <circle r="261"/>
+              <circle r="223"/>
+              <circle r="201" stroke-dasharray="1 5"/>
+              <g class="rotate"><circle r="261" stroke-dasharray="130 690"/><circle r="223" stroke-dasharray="60 406"/></g>
+            </g>
+            <g id="satellites"><circle r="5"/><circle r="4"/><circle r="4"/></g>
+          </svg>
+          <div class="drift">
+            <div class="scene selected" data-scene="case">
+              <img src="assets/img/case.webp" width="825" height="509" fetchpriority="high" alt="">
+              <svg viewBox="0 0 600 418">
+                <path d="M264 146 158 45H57M465 217l50-52h62"/>
+                <circle cx="264" cy="146" r="4"/><circle cx="465" cy="217" r="4"/>
+                <text x="57" y="34">OLED</text><text x="530" y="154">USB-C</text>
+              </svg>
+            </div>
+            <div class="scene" data-scene="stack">
+              <div class="assembly">
+                <img class="enclosure" src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="display" src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="battery" src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="base" src="assets/img/stack.webp" width="563" height="795" alt="">
+              </div>
+              <svg viewBox="0 0 600 418">
+                <path d="M396 26l45 13h100M313 113l-62-17H99M336 173h108l28-24h96M274 224l-62 35h-89"/>
+                <circle cx="396" cy="26" r="4"/><circle cx="313" cy="113" r="4"/>
+                <circle cx="336" cy="173" r="4"/><circle cx="274" cy="224" r="4"/>
+                <text x="445" y="30">COVER</text><text x="99" y="86">OLED</text>
+                <text x="472" y="140">BATTERY</text><text x="123" y="249">PCB</text>
+              </svg>
+            </div>
+            <div class="scene" data-scene="pcb">
+              <img src="assets/img/pcb.webp" width="1146" height="623" alt="">
+              <svg viewBox="0 0 600 418">
+                <path d="M194 151l-63-88H57M475 161l43-62h59"/>
+                <circle cx="194" cy="151" r="4"/><circle cx="475" cy="161" r="4"/>
+                <text x="57" y="52">ESP32</text><text x="530" y="88">USB-C</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="selector">
+          <strong dir="ltr">VITABAND</strong>
+          <div class="choices">
+            <button type="button" data-view="case" aria-pressed="true" data-i18n="device">Device</button>
+            <button type="button" data-view="stack" aria-pressed="false" data-i18n="layers">Layers</button>
+            <button type="button" data-view="pcb" aria-pressed="false">PCB</button>
+          </div>
         </div>
       </div>
+    </div>
+    <div class="wrap hero-foot">
+      <a href="#about"><span class="mouse" aria-hidden="true"></span><span data-i18n="scroll">Scroll to explore</span></a>
+      <button id="motion" type="button" hidden><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z"/></svg><span data-i18n="pause">Pause motion</span></button>
     </div>
   </section>
 
   <section id="about">
-    <div class="wrap reveal">
-      <h2 data-i18n="about_h">About the team</h2>
-      <p class="prose" data-i18n="about_p">Viyan R&amp;D brings together three electrical engineering students at Isfahan University of Technology. Our work covers firmware for microcontrollers, PCB design and simulation, long-range wireless networks, signal processing and blockchain development. The team also goes by Madarafzar Hooshmand Isfahan.</p>
-      <h3 data-i18n="focus_h">Focus areas</h3>
-      <ul class="chips" id="focus"></ul>
+    <div class="wrap reveal about-grid">
+      <div>
+        <h2 data-i18n="about_h">About the team</h2>
+        <p class="prose" data-i18n="about_p">Viyan R&amp;D brings together three electrical engineering students at Isfahan University of Technology.</p>
+        <h3 data-i18n="focus_h">Focus areas</h3>
+        <ul class="chips" id="focus"></ul>
+      </div>
+      <div class="scope">
+        <div class="scope-top"><strong data-i18n="signal">Optical pulse signal</strong><span class="demo" data-i18n="demo">Simulation</span></div>
+        <canvas id="ppg" aria-hidden="true"></canvas>
+        <div class="scope-bottom">
+          <span dir="ltr">PPG</span>
+          <div class="choices">
+            <button type="button" data-filter="raw" data-i18n="raw" aria-pressed="false">Raw</button>
+            <button type="button" data-filter="smooth" data-i18n="filtered" aria-pressed="true">Filtered</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -155,6 +219,22 @@
     </button>
   </div>
   <div id="rd-body"></div>
+</dialog>
+
+<dialog id="film" aria-labelledby="film-title">
+  <div class="rd-head">
+    <h2 id="film-title" dir="ltr">VitaBand</h2>
+    <button class="icon-btn" id="film-close" type="button" aria-label="Close">×</button>
+  </div>
+  <video controls playsinline preload="none" src="assets/vitaband.mp4"></video>
+  <div class="chapters">
+    <button type="button" data-time="8"><small>00:08</small><span data-i18n="device">Device</span></button>
+    <button type="button" data-time="20"><small>00:20</small><span data-i18n="layers">Layers</span></button>
+    <button type="button" data-time="26"><small>00:26</small>PCB</button>
+    <button type="button" data-time="32"><small>00:32</small>PPG</button>
+    <button type="button" data-time="38"><small>00:38</small><span data-i18n="kalman">Kalman filter</span></button>
+    <button type="button" data-time="46"><small>00:46</small><span data-i18n="firmware">Firmware</span></button>
+  </div>
 </dialog>
 
 <script src="assets/js/data.js"></script>
