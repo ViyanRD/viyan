@@ -1,65 +1,39 @@
-# ViyanTech, وب‌سایت معرفی تیم
+# ViyanTech · ویان‌تک
 
-وب‌سایت ایستا و دوزبانه (فارسی/انگلیسی) برای معرفی تیم سه‌نفره ViyanTech. فقط HTML، CSS و JavaScript خالص؛ بدون Build و بدون وابستگی. فقط فونت‌ها از Google Fonts بارگذاری می‌شوند و در صورت نبودن، فونت جایگزین سیستم نمایش داده می‌شود.
+[Explore VitaBand](https://viyanrd.github.io/viyan/) · [Watch the teaser](./assets/vitaband.mp4) · [Deployment notes](./DEPLOY.md)
 
-## اعضا
+We’re three electrical engineering students at Isfahan University of Technology. This repository hosts our **English and Persian team website**. The interactive showcase lets you switch between VitaBand’s enclosure, internal assembly and circuit board.
 
-سینا یگانه فعال، علی معینی، بهراد کبیری سامانی
+<p dir="rtl">ما سه دانشجوی مهندسی برق دانشگاه صنعتی اصفهان هستیم. در وب‌سایت دوزبانهٔ تیم، می‌توانید نمونهٔ اولیهٔ ساعت ویتابند را از سه زاویه ببینید: بدنه، چیدمان قطعات و برد الکترونیکی. این مخزن کد وب‌سایت تیم است، نه فایل‌های ساخت ساعت.</p>
 
-## قابلیت‌ها
+## Inside VitaBand
 
-- تم تیره و روشن با ذخیره انتخاب (`localStorage`)
-- تغییر زبان FA/EN با `lang` و `dir` درست
-- رزومه هر عضو در دیالوگ دسترس‌پذیر (`<dialog>`): بستن با Esc، کلیک روی پس‌زمینه، بازگشت فوکوس
-- منوی موبایل، ظاهر ریسپانسیو، احترام به `prefers-reduced-motion`
+| Enclosure · بدنه | Assembly · اجزا | PCB · برد |
+| :---: | :---: | :---: |
+| <img src="./assets/img/case.webp" width="250" alt="VitaBand enclosure and display"> | <img src="./assets/img/stack.webp" width="142" alt="Exploded view of the display, battery and board"> | <img src="./assets/img/pcb.webp" width="250" alt="Component side of the VitaBand circuit board"> |
 
-## ساختار
+VitaBand is a smartwatch prototype for studying heart rate, oxygen saturation, temperature and motion. The site pairs the three hardware views with a chaptered video. The renders illustrate the design, not clinical performance.
 
-```
-index.html
-favicon.svg
-.nojekyll
-assets/css/style.css
-assets/js/data.js     همه محتوا (تیم، اعضا، متن‌ها)
-assets/js/main.js     رفتار سایت
-assets/img/           logo.webp, logo-mark.webp
-```
+**Team:** [Sina Yeganeh](https://github.com/sina-yeganeh) · [Ali Moeini](https://github.com/opaip) · [Behrad Kabiri Samani](https://github.com/Behrad-bs)
 
-## اجرای محلی
+## Run locally · اجرای محلی
 
-فایل `index.html` را در مرورگر باز کنید، یا در پوشه پروژه این را اجرا کنید:
+From the repository root, run the following command and open [localhost:8000](http://127.0.0.1:8000/). No build step or package manager is required.
 
-```
-python3 -m http.server 8000
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-## استقرار در GitHub Pages
+<p dir="rtl">دستور بالا را در ریشهٔ مخزن اجرا کنید. برای تغییر متن‌ها و مشخصات اعضا، هر دو نسخهٔ فارسی و انگلیسی را در فایل داده‌ها به‌روز کنید. پیش از انتشار، چیدمان راست‌به‌چپ و چپ‌به‌راست را روی موبایل هم بررسی کنید.</p>
 
-حالت اول، مخزن شخصی با نام `username.github.io`:
+## Where to edit
 
-1. مخزنی با همین نام بسازید.
-2. همه فایل‌ها را در ریشه مخزن push کنید.
-3. در Settings > Pages، گزینه Deploy from a branch و شاخه `main` و پوشه `/ (root)` را انتخاب کنید.
-4. آدرس: `https://username.github.io/`
+| Change | Source |
+| --- | --- |
+| Team profiles, projects and translations | [Site data](./assets/js/data.js) — keep each English/Persian pair together |
+| Page structure, hardware views and video chapters | [HTML](./index.html) |
+| Language, theme, profile dialogs and interactions | [JavaScript](./assets/js/main.js) |
+| Responsive layout, colors and motion | [Stylesheet](./assets/css/style.css) |
+| Renders, portraits and logos | [Images](./assets/img/) |
 
-حالت دوم، مخزن پروژه (مثلاً `viyan`):
-
-1. مخزن را بسازید و فایل‌ها را push کنید.
-2. همان تنظیمات Pages را انجام دهید.
-3. آدرس: `https://username.github.io/viyan/`
-
-مسیرهای پروژه همه نسبی هستند (بدون `/` ابتدایی)، پس در هر دو حالت کار می‌کنند. اگر CSS یا تصویر 404 داد، مطمئن شوید پوشه `assets` کنار `index.html` است و مسیرها با `/` شروع نشده‌اند. فایل `.nojekyll` را نگه دارید.
-
-## تغییر اطلاعات
-
-- متن‌ها و رزومه‌ها: فقط `assets/js/data.js`. هر متن به شکل `t("English", "فارسی")` است.
-- افزودن عضو: یک شیء جدید شبیه اعضای فعلی به `SITE.members` اضافه کنید.
-- عکس عضو: فعلاً آواتار حروف اول نمایش داده می‌شود. برای افزودن عکس، فایل را در `assets/img/` بگذارید و در `renderMembers` داخل `main.js` به‌جای آواتار یک `<img>` قرار دهید.
-- لوگو: `assets/img/logo.webp` و `logo-mark.webp` را جایگزین کنید. بهتر است نسخه SVG یا PNG شفاف تهیه شود.
-- فرم تماس: در `data.js` مقدار `team.email` را با ایمیل واقعی تیم پر کنید تا فرم نمایش داده شود.
-- لینک‌های شبکه اجتماعی تیم: در `team.socials` اضافه کنید تا در فوتر نمایش داده شوند.
-
-## موارد باقی‌مانده
-
-- ایمیل رسمی تیم و GitHub Organization ثبت نشده است.
-- Canonical URL و تصویر Open Graph تا مشخص شدن آدرس نهایی اضافه نشده‌اند.
+Before deploying, check both languages and themes, keyboard navigation, reduced motion, and the video chapter controls. Keep asset URLs relative so they resolve under the GitHub Pages project path.
