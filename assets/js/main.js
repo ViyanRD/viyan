@@ -281,6 +281,17 @@
     reveals.forEach(section => section.classList.add("in"));
   }
 
+  // Upgrade the inline preview only once the full image is ready. On a slow
+  // or interrupted network the preview remains usable without a blank frame.
+  function enhancePage() {
+    const cover = document.querySelector("img[data-full]");
+    const full = new Image();
+    full.src = cover.dataset.full;
+    full.decode().then(() => { cover.src = full.src; }).catch(() => {});
+    root.classList.add("enhanced");
+  }
+  window.addEventListener("load", enhancePage, { once: true });
+
   /* Product viewer. The callouts travel with each photograph. */
   const stage = $(".stage");
   const views = [...document.querySelectorAll("[data-view]")];

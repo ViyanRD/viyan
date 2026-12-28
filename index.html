@@ -24,10 +24,9 @@
 <meta name="twitter:image:alt" content="ViyanTech logo framed by blue circuit traces">
 <meta name="theme-color" content="#040b16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
-<link rel="preload" as="image" href="assets/img/case.webp" fetchpriority="high">
-<script defer src="assets/js/data.js"></script>
-<script defer src="assets/js/main.js?v=2"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<script defer fetchpriority="high" src="assets/js/data.js"></script>
+<script defer fetchpriority="high" src="assets/js/main.js?v=3"></script>
 <script>
 /* Apply saved theme and language before first paint to avoid a flash. */
 (function () {
@@ -104,7 +103,8 @@
           </svg>
           <div class="drift">
             <div class="scene selected" data-scene="case">
-              <img src="assets/img/case.webp" width="825" height="509" fetchpriority="high" alt="">
+              <!-- Compact preview keeps the device visible on a stalled connection. -->
+              <img src="data:image/webp;base64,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" data-full="assets/img/case.webp" width="825" height="509" alt="">
               <svg viewBox="0 0 600 418">
                 <path d="M264 146 158 45H57M465 217l50-52h62"/>
                 <circle cx="264" cy="146" r="4"/><circle cx="465" cy="217" r="4"/>
