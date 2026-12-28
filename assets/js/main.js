@@ -53,8 +53,20 @@
     if (current && $("#resume-dialog").open) fillResume(current);
   }
 
+  /* Fetch the project thumbnail only when its card approaches the viewport. */
+  const projectImages = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.src = entry.target.dataset.src;
+          projectImages.unobserve(entry.target);
+        }
+      }, { rootMargin: "240px" })
+    : null;
+
   /* Team projects */
   function renderProjects() {
+    if (projectImages) projectImages.disconnect();
     var box = $("#project-list"); box.replaceChildren();
     D.projects.forEach(function (p) {
       var c = h("article", "proj" + (p.status === "active" ? " proj-active" : ""));
@@ -69,7 +81,12 @@
         preview.setAttribute("aria-haspopup", "dialog");
         var board = h("img");
         board.alt = "";
-        board.src = "assets/img/pcb.webp";
+        board.width = 1146;
+        board.height = 623;
+        board.decoding = "async";
+        board.dataset.src = "assets/img/pcb.webp";
+        if (projectImages) projectImages.observe(board);
+        else board.src = board.dataset.src;
         preview.appendChild(board);
         preview.appendChild(h("strong", "", p.film));
         preview.appendChild(h("span", "", U("play")));
@@ -267,7 +284,35 @@
   /* Product viewer. The callouts travel with each photograph. */
   const stage = $(".stage");
   const views = [...document.querySelectorAll("[data-view]")];
-  function selectView(view) {
+  // Keep the current view visible until the next one has decoded. A second
+  // tap or swipe supersedes any request still in flight on slow connections.
+  let requestedView = "case";
+  async function selectView(view) {
+    requestedView = view;
+    const target = stage.querySelector(`[data-scene="${view}"]`);
+    const pending = [...target.querySelectorAll("img[data-src]")];
+    const button = views.find(btn => btn.dataset.view === view);
+    stage.setAttribute("aria-busy", String(pending.length > 0));
+    views.forEach(btn => btn.removeAttribute("aria-busy"));
+    if (pending.length) {
+      button.setAttribute("aria-busy", "true");
+      try {
+        await Promise.all(pending.map(img => {
+          img.src = img.dataset.src;
+          return img.decode();
+        }));
+        pending.forEach(img => img.removeAttribute("data-src"));
+      } catch (error) {
+        // Leave data-src intact so the next click can retry the download.
+        return;
+      } finally {
+        if (requestedView === view) {
+          stage.removeAttribute("aria-busy");
+          button.removeAttribute("aria-busy");
+        }
+      }
+      if (requestedView !== view) return;
+    }
     for (const btn of views) {
       btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
     }
@@ -335,7 +380,8 @@
 
   function prepare(canvas) {
     const w = canvas.clientWidth, height = canvas.clientHeight;
-    const scale = Math.min(2, devicePixelRatio);
+    // Cap the large particle canvas, but keep the small signal chart sharp.
+    const scale = Math.min(canvas === field ? 1.5 : 2, devicePixelRatio);
     const ctx = canvas.getContext("2d");
     if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(height * scale)) {
       canvas.width = Math.round(w * scale);
@@ -356,6 +402,7 @@
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.fill();
   }
+  let pulsePath, pathWidth, pathHeight;
   function drawField(time, color) {
     const { ctx, w, height } = prepare(field);
     ctx.fillStyle = color;
@@ -373,11 +420,16 @@
     beam.addColorStop(0, color + "00");
     beam.addColorStop(.8, color + "aa");
     beam.addColorStop(1, color);
-    ctx.beginPath();
-    for (let x = 0; x <= w; x++) ctx.lineTo(x, trace(x));
+    // Only the beam moves. Reuse the full waveform until the size changes.
+    if (pathWidth !== w || pathHeight !== height) {
+      pulsePath = new Path2D();
+      for (let x = 0; x <= w; x++) pulsePath.lineTo(x, trace(x));
+      pathWidth = w;
+      pathHeight = height;
+    }
     ctx.strokeStyle = color + "59";
     ctx.lineWidth = 1.2;
-    ctx.stroke();
+    ctx.stroke(pulsePath);
     ctx.save();
     ctx.beginPath();
     for (let x = head - 190; x <= head; x++) ctx.lineTo(x, trace(x));

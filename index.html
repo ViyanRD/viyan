@@ -24,10 +24,10 @@
 <meta name="twitter:image:alt" content="ViyanTech logo framed by blue circuit traces">
 <meta name="theme-color" content="#040b16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="preload" as="image" href="assets/img/case.webp" fetchpriority="high">
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/main.js?v=2"></script>
 <script>
 /* Apply saved theme and language before first paint to avoid a flash. */
 (function () {
@@ -113,10 +113,10 @@
             </div>
             <div class="scene" data-scene="stack">
               <div class="assembly">
-                <img class="enclosure" src="assets/img/stack.webp" width="563" height="795" alt="">
-                <img class="display" src="assets/img/stack.webp" width="563" height="795" alt="">
-                <img class="battery" src="assets/img/stack.webp" width="563" height="795" alt="">
-                <img class="base" src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="enclosure" data-src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="display" data-src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="battery" data-src="assets/img/stack.webp" width="563" height="795" alt="">
+                <img class="base" data-src="assets/img/stack.webp" width="563" height="795" alt="">
               </div>
               <svg viewBox="0 0 600 418">
                 <path d="M396 26l45 13h100M313 113l-62-17H99M336 173h108l28-24h96M274 224l-62 35h-89"/>
@@ -127,7 +127,7 @@
               </svg>
             </div>
             <div class="scene" data-scene="pcb">
-              <img src="assets/img/pcb.webp" width="1146" height="623" alt="">
+              <img data-src="assets/img/pcb.webp" width="1146" height="623" alt="">
               <svg viewBox="0 0 600 418">
                 <path d="M194 151l-63-88H57M475 161l43-62h59"/>
                 <circle cx="194" cy="151" r="4"/><circle cx="475" cy="161" r="4"/>
@@ -248,7 +248,5 @@
   </div>
 </dialog>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
 </body>
 </html>
